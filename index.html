@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b0d">
+  <title>JANFAZA VISION</title>
+
+  <style>
+    :root {
+      --bg: #100b0d;
+      --panel: #1c1317;
+      --red: #ef3340;
+      --red-light: #ff5964;
+      --text: #fff4f3;
+      --muted: #c4aaae;
+      --gold: #ffd36b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -20%, #6c1720 0, transparent 55%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 45px;
+      display: flex;
+      justify-content: space-around;
+      border-top: 3px solid #27171a;
+      pointer-events: none;
+    }
+
+    .lights span {
+      width: 11px;
+      height: 17px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 15px var(--red);
+      animation: blink 1.4s infinite alternate;
+    }
+
+    .lights span:nth-child(3n) {
+      background: #45d996;
+      box-shadow: 0 0 15px #45d996;
+    }
+
+    .lights span:nth-child(3n + 1) {
+      background: var(--gold);
+      box-shadow: 0 0 15px var(--gold);
+    }
+
+    @keyframes blink {
+      from { opacity: .4; transform: scale(.85); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    .snow {
+      position: fixed;
+      top: -20px;
+      color: white;
+      pointer-events: none;
+      animation: fall linear forwards;
+      text-shadow: 0 0 8px white;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) translateX(30px) rotate(360deg);
+        opacity: .1;
+      }
+    }
+
+    .container {
+      width: min(650px, 92%);
+      padding: 45px 25px;
+      text-align: center;
+      background: linear-gradient(145deg, #25171c, #171114);
+      border: 1px solid #ef334044;
+      border-radius: 25px;
+      box-shadow: 0 20px 70px #0009,
+                  0 0 35px #ef334015;
+      animation: appear 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: bold;
+      color: var(--red-light);
+      text-shadow: 0 0 25px #ef334066;
+      margin: 0;
+      letter-spacing: 3px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 15px;
+      line-height: 2;
+    }
+
+    .divider {
+      width: 90px;
+      height: 3px;
+      background: var(--red);
+      margin: 28px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 15px var(--red);
+    }
+
+    .description {
+      color: #d7c3c6;
+      line-height: 2;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .enter-btn {
+      display: inline-block;
+      padding: 15px 40px;
+      color: white;
+      background: linear-gradient(135deg, #ef3340, #a91625);
+      border: 1px solid #ff5964;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: .25s;
+      box-shadow: 0 8px 25px #ef334033;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px #ef334066;
+      background: linear-gradient(135deg, #ff5964, #c92330);
+    }
+
+    .version {
+      margin-top: 28px;
+      color: #806b70;
+      font-size: 11px;
+      direction: ltr;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 18px;
+      color: #806b70;
+      font-size: 12px;
+      text-align: center;
+      width: 100%;
+    }
+
+    footer strong {
+      color: var(--red-light);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 35px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="container">
+
+    <h1 class="logo">JANFAZA</h1>
+
+    <p class="subtitle">
+      VISION SYSTEM
+      <br>
+      نسل جدید ابزارهای هوشمند
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="description">
+      به محیط اختصاصی Janfaza Vision خوش آمدید.
+      <br>
+      برای ورود به پنل اصلی و استفاده از امکانات،
+      روی دکمه زیر کلیک کنید.
+    </p>
+
+    <a class="enter-btn" href="./vision.html">
+      ورود به Janfaza Vision
+    </a>
+
+    <div class="version">
+      JANFAZA VISION | SYSTEM ACCESS
+    </div>
+
+  </main>
+
+  <footer>
+    Designed & Developed by <strong>ARIAN</strong>
+  </footer>
+
+  <script>
+    function makeSnowflake() {
+      const flake = document.createElement("span");
+      flake.className = "snow";
+      flake.textContent = Math.random() > .5 ? "❄" : "✦";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (10 + Math.random() * 14) + "px";
+      flake.style.opacity = .35 + Math.random() * .65;
+      flake.style.animationDuration = (6 + Math.random() * 8) + "s";
+
+      document.body.appendChild(flake);
+
+      setTimeout(() => flake.remove(), 15000);
+    }
+
+    setInterval(makeSnowflake, 400);
+  </script>
+
+</body>
+</html>
