@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b0d">
+  <title>نرخ‌نما | ارز و طلا</title>
+
+  <style>
+    :root {
+      --bg: #100b0d;
+      --panel: #1c1317;
+      --panel-light: #25191e;
+      --red: #ef3340;
+      --red-light: #ff5964;
+      --green: #4fd69c;
+      --text: #fff4f3;
+      --muted: #c4aaae;
+      --line: #ffffff16;
+      --gold: #ffd36b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -20%, #6c1720 0, transparent 45%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    .lights {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      border-top: 3px solid #27171a;
+    }
+
+    .lights span {
+      width: 12px;
+      height: 18px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 14px var(--red);
+      animation: blink 1.4s infinite alternate;
+    }
+
+    .lights span:nth-child(3n) {
+      background: #45d996;
+      box-shadow: 0 0 14px #45d996;
+      animation-delay: .5s;
+    }
+
+    .lights span:nth-child(3n + 1) {
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation-delay: .9s;
+    }
+
+    @keyframes blink {
+      from { opacity: .5; transform: scale(.85); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    .snow {
+      position: fixed;
+      z-index: 5;
+      top: -20px;
+      color: white;
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear forwards;
+      text-shadow: 0 0 8px #fff;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+        opacity: .2;
+      }
+    }
+
+    header {
+      position: relative;
+      padding: 80px 18px 30px;
+      text-align: center;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--red-light);
+      text-shadow: 0 0 24px #ef334055;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .christmas {
+      width: min(680px, 92%);
+      margin: 10px auto 28px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #ef33404d;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #35141b, #1b1115);
+      box-shadow: 0 12px 38px #0005, inset 0 0 30px #ef33400b;
+    }
+
+    .christmas h2 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    #countdown {
+      color: white;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: bold;
+      direction: rtl;
+      letter-spacing: 1px;
+    }
+
+    main {
+      width: min(1000px, 94%);
+      margin: 0 auto 36px;
+    }
+
+    .panel {
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #21161a, #171114);
+      box-shadow: 0 18px 50px #0005;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .top h2 { margin: 0; font-size: 1.25rem; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    label { color: var(--muted); font-size: .9rem; }
+
+    input {
+      width: 180px;
+      max-width: 55vw;
+      padding: 11px 12px;
+      color: white;
+      background: #100b0d;
+      border: 1px solid #ffffff26;
+      border-radius: 10px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--red); }
+
+    button {
+      padding: 11px 16px;
+      color: white;
+      background: var(--red);
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover { background: #c92330; transform: translateY(-1px); }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .notice {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      color: #ffe9ad;
+      background: #ffd36b12;
+      border: 1px solid #ffd36b2e;
+      border-radius: 12px;
+      font-size: .9rem;
+      line-height: 1.8;
+    }
+
+    .status {
+      min-height: 24px;
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 15px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: normal;
+      font-size: .9rem;
+    }
+
+    tbody tr { transition: background .2s; }
+    tbody tr:hover { background: #ffffff08; }
+
+    .asset { font-weight: bold; }
+    .code { color: var(--muted); font-size: .8rem; margin-right: 5px; }
+    .number { direction: ltr; text-align: right; white-space: nowrap; }
+    .toman { color: var(--green); font-weight: bold; white-space: nowrap; }
+    .date { color: var(--muted); white-space: nowrap; font-size: .9rem; }
+
+    footer {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .88rem;
+      line-height: 1.9;
+    }
+
+    footer strong { color: var(--red-light); }
+
+    @media (max-width: 600px) {
+      .top { align-items: flex-start; }
+      .controls { width: 100%; }
+      .controls label { width: 100%; }
+      input { width: 100%; max-width: none; }
+      .controls button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <h1 class="brand">🎄 نرخ‌نما</h1>
+    <p class="subtitle">نمایش نرخ مرجع ارزها و طلا با حال‌وهوای کریسمس</p>
+  </header>
+
+  <section class="christmas" aria-live="polite">
+    <h2>🎅 شمارش معکوس تا کریسمس</h2>
+    <div id="countdown">در حال محاسبه…</div>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div class="top">
+        <h2>💱 نرخ ارز و طلا</h2>
+        <div class="controls">
+          <label for="usdToman">قیمت یک دلار به تومان:</label>
+          <input id="usdToman" type="number" min="1" step="any"
+                 placeholder="مثلاً ۸۵۰۰۰">
+          <button id="refresh" type="button">به‌روزرسانی</button>
+        </div>
+      </div>
+
+      <p class="notice">
+        نرخ دلار به تومان را وارد کن تا معادل تومان محاسبه شود.
+        این صفحه هر دقیقه داده را دوباره بررسی می‌کند؛ اما منبع نرخ‌ها مرجع است
+        و معمولاً نرخ‌ها را روزانه یا چند بار در روز منتشر می‌کند، نه به‌صورت لحظه‌ای.
+      </p>
+
+      <div id="status" class="status">در حال دریافت نرخ‌ها…</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>دارایی</th>
+              <th>مقدار به‌ازای ۱ دلار</th>
+              <th>معادل تومان</th>
+              <th>تاریخ داده</th>
+            </tr>
+          </thead>
+          <tbody id="rates">
+            <tr><td colspan="4">در حال بارگذاری…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    دادهٔ نرخ ارز: Frankfurter API<br>
+    سازنده: <strong>آرین</strong> ✨
+  </footer>
+
+  <script>
+    const assets = [
+      { code: "EUR", name: "یورو — فرانسه و منطقهٔ یورو", unit: "هر یورو" },
+      { code: "RUB", name: "روبل — روسیه", unit: "هر روبل" },
+      { code: "JPY", name: "ین — ژاپن", unit: "هر ین" },
+      { code: "GBP", name: "پوند — بریتانیا", unit: "هر پوند" },
+      { code: "CAD", name: "دلار — کانادا", unit: "هر دلار کانادا" },
+      { code: "CHF", name: "فرانک — سوئیس", unit: "هر فرانک" },
+      { code: "XAU", name: "طلا", unit: "هر اونس تروا" }
+    ];
+
+    const tableBody = document.getElementById("rates");
+    const statusText = document.getElementById("status");
+    const refreshButton = document.getElementById("refresh");
+    const tomanInput = document.getElementById("usdToman");
+
+    // حفظ نرخ واردشده در مرورگر
+    tomanInput.value = localStorage.getItem("usdToman") || "";
+
+    function formatNumber(value, digits = 4) {
+      return Number(value).toLocaleString("fa-IR", {
+        maximumFractionDigits: digits
+      });
+    }
+
+    function renderRows(data) {
+      const byCode = Object.fromEntries(data.map(item => [item.quote, item]));
+      const usdToman = Number(tomanInput.value);
+
+      tableBody.innerHTML = assets.map(asset => {
+        const item = byCode[asset.code];
+
+        if (!item || !Number(item.rate)) {
+          return `<tr>
+            <td class="asset">${asset.name}<span class="code">${asset.code}</span></td>
+            <td>داده در دسترس نیست</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>`;
+        }
+
+        // Frankfurter می‌گوید هر ۱ دلار چند واحد از ارز مقصد است.
+        // پس ارزش هر واحد مقصد به تومان = نرخ دلار به تومان تقسیم بر نرخ مقصد.
+        const tomanValue = usdToman > 0
+          ? `${formatNumber(usdToman / Number(item.rate), 2)} تومان`
+          : "نرخ دلار را وارد کن";
+
+        const amountLabel = asset.code === "XAU"
+          ? `${formatNumber(item.rate, 8)} اونس`
+          : `${formatNumber(item.rate, 6)} ${asset.code}`;
+
+        return `<tr>
+          <td class="asset">${asset.name}<span class="code">${asset.code}</span></td>
+          <td class="number">${amountLabel}</td>
+          <td class="toman">${tomanValue}</td>
+          <td class="date">${item.date || "—"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function updateRates() {
+      refreshButton.disabled = true;
+      statusText.textContent = "در حال بررسی داده‌های جدید…";
+
+      try {
+        const url =
+          "https://api.frankfurter.dev/v2/rates" +
+          "?base=USD&quotes=EUR,RUB,JPY,GBP,CAD,CHF,XAU";
+
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) throw new Error("پاسخ ناموفق");
+
+        const data = await response.json();
+        renderRows(data);
+
+        const now = new Date().toLocaleTimeString("fa-IR");
+        statusText.textContent =
+          `آخرین بررسی: ${now} — تاریخ هر نرخ در ستون آخر آمده است.`;
+      } catch (error) {
+        statusText.textContent =
+          "دریافت نرخ‌ها ناموفق بود. اتصال اینترنت را بررسی و دوباره امتحان کن.";
+        if (!tableBody.innerHTML || tableBody.innerHTML.includes("بارگذاری")) {
+          tableBody.innerHTML =
+            '<tr><td colspan="4">فعلاً داده‌ای دریافت نشد.</td></tr>';
+        }
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    refreshButton.addEventListener("click", updateRates);
+
+    tomanInput.addEventListener("input", () => {
+      localStorage.setItem("usdToman", tomanInput.value);
+      updateRates();
+    });
+
+    updateRates();
+    setInterval(updateRates, 60_000);
+
+    // شمارش معکوس تا ۲۵ دسامبر؛ اگر کریسمس امسال گذشته باشد، سال بعد را نشان می‌دهد.
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let christmas = new Date(year, 11, 25, 0, 0, 0);
+
+      if (now >= christmas) {
+        year += 1;
+        christmas = new Date(year, 11, 25, 0, 0, 0);
+      }
+
+      const remaining = christmas.getTime() - now.getTime();
+      const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+      const seconds = Math.floor((remaining / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `${formatNumber(days, 0)} روز، ` +
+        `${formatNumber(hours, 0)} ساعت، ` +
+        `${formatNumber(minutes, 0)} دقیقه و ` +
+        `${formatNumber(seconds, 0)} ثانیه`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // برف متحرک
+    function makeSnowflake() {
+      const flake = document.createElement("span");
+      flake.className = "snow";
+      flake.textContent = Math.random() > 0.5 ? "❄" : "✦";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (10 + Math.random() * 14) + "px";
+      flake.style.opacity = 0.35 + Math.random() * 0.65;
+      flake.style.animationDuration = (6 + Math.random() * 8) + "s";
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), 15000);
+    }
+
+    setInterval(makeSnowflake, 350);
+  </script>
+</body>
+</html>
